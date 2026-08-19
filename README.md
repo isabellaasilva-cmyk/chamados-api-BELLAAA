@@ -119,6 +119,14 @@ Se tudo estiver certo, o terminal mostrará:
 Servidor rodando em http://localhost:3000
 ```
 
+## Regra de negócio autoral
+
+Além das quatro operações básicas do CRUD, a equipe implementou duas regras de negócio próprias:
+
+1. **Validação de campos obrigatórios.** Toda requisição de criação (`POST`) ou atualização (`PUT`) passa por uma função de validação (`validarChamado`, em `controllers/chamadoController.js`) que verifica se os campos `titulo`, `descricao` e `setor_solicitante` foram preenchidos, e se o valor enviado em `prioridade` é um dos valores aceitos (`Baixa`, `Média` ou `Alta`). Caso algum critério não seja atendido, a API retorna o código `400 Bad Request` com a lista de erros encontrados, impedindo que registros incompletos ou inválidos sejam salvos no banco.
+
+2. **Status inicial controlado.** Todo chamado criado por meio do `POST /chamados` recebe automaticamente o status `"Aberto"`, independentemente do que for enviado no corpo da requisição. Isso garante que nenhum chamado seja cadastrado com um status inconsistente (por exemplo, já "Encerrado" sem nunca ter sido tratado), e centraliza a alteração de status apenas na rota de atualização (`PUT /chamados/:id`), simulando o fluxo real de abertura e acompanhamento de um chamado técnico.
+
 ## Endpoints disponíveis
 
 Base URL: `http://localhost:3000`
@@ -176,9 +184,7 @@ navegador.
 
 ## Integrantes da equipe
 
-- Nome do integrante 1
-- Nome do integrante 2
-- Nome do integrante 3
+- Isabella Almeida
 
 ## Instituição de ensino
 
